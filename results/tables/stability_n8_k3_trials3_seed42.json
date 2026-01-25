@@ -15,7 +15,7 @@
       "total_benefit": 3.855220389189996,
       "total_conflict": 0.0,
       "acceptance_ratio": 1.0,
-      "runtime": 0.00011491775512695312,
+      "runtime": 7.867813110351562e-05,
       "feasible": true
     },
     "simulated_annealing": {
@@ -24,7 +24,7 @@
       "num_selected": 3,
       "total_benefit": 3.855220389189996,
       "total_conflict": 0.0,
-      "runtime": 0.006284952163696289,
+      "runtime": 0.004742145538330078,
       "iterations": 180,
       "acceptances": 16,
       "improvements": 3,
@@ -38,21 +38,21 @@
     "depth": 1,
     "stability": {
       "num_runs": 3,
-      "mean_objective": 3.8552203891899963,
-      "std_objective": 4.440892098500626e-16,
-      "min_objective": 3.855220389189996,
+      "mean_objective": 3.6668299724740074,
+      "std_objective": 0.2664242823408699,
+      "min_objective": 3.2900491390420306,
       "max_objective": 3.855220389189996,
-      "variance_objective": 1.9721522630525295e-31,
+      "variance_objective": 0.07098189822084755,
       "cardinality_satisfaction_rate": 1.0,
       "mean_cardinality_violation": 0.0,
       "max_cardinality_violation": 0,
       "beats_classical_rate": 0.0,
-      "within_epsilon_rate": 1.0,
-      "worse_than_classical_rate": 0.0,
+      "within_epsilon_rate": 0.6666666666666666,
+      "worse_than_classical_rate": 0.3333333333333333,
       "classical_baseline": 3.855220389189996,
       "epsilon": 0.01,
       "all_objectives": [
-        3.855220389189996,
+        3.2900491390420306,
         3.855220389189996,
         3.855220389189996
       ]

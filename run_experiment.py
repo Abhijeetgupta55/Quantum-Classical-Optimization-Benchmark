@@ -12,7 +12,12 @@ sys.path.insert(0, str(Path(__file__).parent / 'src'))
 from data_generator import generate_problem_instance
 from qubo_builder import build_qubo
 from classical_solver import solve_greedy, solve_simulated_annealing
-from metrics import compare_solutions, generate_performance_report, calculate_success_rate
+from metrics import (
+    compare_solutions, 
+    generate_performance_report, 
+    calculate_objective_stability,
+    calculate_objective_value
+)
 
 # Optional: QAOA (comment out if Qiskit not installed)
 try:
@@ -112,18 +117,32 @@ def main():
         if qaoa_results:
             print()
             
-            # Calculate stability metrics
-            stability_stats = calculate_success_rate(qaoa_results, k)
+            # Calculate classical baseline for comparison
+            classical_objective = calculate_objective_value(
+                classical_sol, benefits, conflicts
+            )
             
-            print("QAOA Stability Analysis")
-            print("-" * 40)
-            print(f"Number of trials:     {stability_stats['num_runs']}")
-            print(f"Success rate:         {stability_stats['success_rate']:.1%}")
-            print(f"Mean energy:          {stability_stats['mean_energy']:.4f}")
-            print(f"Std deviation:        {stability_stats['std_energy']:.4f}")
-            print(f"Best energy:          {stability_stats['min_energy']:.4f}")
-            print(f"Worst energy:         {stability_stats['max_energy']:.4f}")
-            print(f"Variance:             {stability_stats['variance']:.4f}")
+            # Calculate REAL OBJECTIVE stability (not QUBO energy)
+            stability_stats = calculate_objective_stability(
+                qaoa_results, benefits, conflicts, k, classical_objective
+            )
+            
+            print("QAOA Stability Analysis (REAL OBJECTIVE SPACE)")
+            print("-" * 60)
+            print(f"Number of trials:         {stability_stats['num_runs']}")
+            print(f"Mean objective:           {stability_stats['mean_objective']:.4f}")
+            print(f"Std deviation:            {stability_stats['std_objective']:.4f}")
+            print(f"Best objective:           {stability_stats['max_objective']:.4f}")
+            print(f"Worst objective:          {stability_stats['min_objective']:.4f}")
+            print(f"Variance:                 {stability_stats['variance_objective']:.4f}")
+            print()
+            print(f"Cardinality Satisfaction:")
+            print(f"  Satisfaction rate:      {stability_stats['cardinality_satisfaction_rate']:.1%}")
+            print()
+            print(f"Competitive Success (vs classical = {classical_objective:.4f}):")
+            print(f"  Beats classical:          {stability_stats['beats_classical_rate']:.1%}")
+            print(f"  Within {stability_stats['epsilon']:.1%} of classical:  {stability_stats['within_epsilon_rate']:.1%}")
+            print(f"  Worse than classical:    {stability_stats['worse_than_classical_rate']:.1%}")
             print()
             
             # Use best QAOA result for comparison
