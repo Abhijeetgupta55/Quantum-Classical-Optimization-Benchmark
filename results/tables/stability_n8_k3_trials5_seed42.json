@@ -1,0 +1,50 @@
+{
+  "problem": {
+    "n": 8,
+    "k": 3,
+    "conflict_density": 0.3,
+    "actual_density": 0.2857142857142857,
+    "noise_level": 0.1,
+    "seed": 42
+  },
+  "classical": {
+    "greedy": {
+      "energy": -3.855220389189996,
+      "solver": "greedy",
+      "num_selected": 3,
+      "total_benefit": 3.855220389189996,
+      "total_conflict": 0.0,
+      "acceptance_ratio": 1.0,
+      "runtime": 6.771087646484375e-05,
+      "feasible": true
+    },
+    "simulated_annealing": {
+      "energy": -3.855220389189996,
+      "solver": "simulated_annealing",
+      "num_selected": 3,
+      "total_benefit": 3.855220389189996,
+      "total_conflict": 0.0,
+      "runtime": 0.004630327224731445,
+      "iterations": 180,
+      "acceptances": 16,
+      "improvements": 3,
+      "feasible": true
+    },
+    "best_method": "Greedy",
+    "best_energy": -3.855220389189996
+  },
+  "qaoa": {
+    "num_trials": 5,
+    "depth": 1,
+    "stability": {
+      "num_runs": 5,
+      "success_rate": 1.0,
+      "mean_energy": -48.762647516337026,
+      "std_energy": 0.18514574570593256,
+      "min_energy": -48.855220389189995,
+      "max_energy": -48.392356024925164,
+      "variance": 0.03427894715300584
+    },
+    "num_successful": 5
+  }
+}
