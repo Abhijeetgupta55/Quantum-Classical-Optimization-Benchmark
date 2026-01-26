@@ -47,8 +47,12 @@ def solve_qaoa(
     start_time = time.time()
     n = Q.shape[0]
 
-    if n > 15:
-        print(f"Warning: n={n} may be too large for efficient QAOA simulation.")
+    # Hard size guard for statevector simulation
+    if n > 10:
+        raise RuntimeError(
+            "QAOA simulation skipped: n > 10 is computationally prohibitive "
+            "for statevector simulation on local hardware."
+        )
 
     # -------------------------
     # Build QuadraticProgram
