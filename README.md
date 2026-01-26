@@ -4,6 +4,19 @@ A structured framework to evaluate when quantum optimization (QAOA) is justified
 
 ---
 
+## Why This Project Exists
+
+Quantum optimization is often presented as impressive demos without answering a harder question:
+*Should quantum optimization even be attempted for this problem?*
+
+This project builds a **decision framework**, not a demo.
+It helps students and researchers avoid wasting time, compute, and hype by showing:
+- when QAOA behaves stably,
+- when it merely matches classical heuristics,
+- and when it should be avoided entirely.
+
+---
+
 ## Problem Motivation
 
 Many quantum optimization demonstrations show *a solution*, not *appropriateness*. They often omit fair classical baselines, hide constraint violations, or report QUBO energy instead of real objective values. Variance and instability across multiple runs are rarely disclosed, creating an illusion of reliability.
@@ -30,14 +43,11 @@ This framework addresses these gaps. It enforces honest comparison by separating
   - Objective value stability
 - Saves all results in structured JSON/CSV for reproducibility
 
-### ❌ What it DOES NOT Do
+### Scope & Non-Goals
 
-- Does not claim quantum advantage
-- Does not outperform classical methods by default
-- Does not scale to large problem sizes (n > 10 causes hard error)
-- Does not use real quantum hardware (simulation only)
-- Does not hide failures or cherry-pick results
-- Does not conflate QUBO energy with real-world objective quality
+This framework is intentionally scoped for **feasibility evaluation**, not performance claims.
+It focuses on correctness, stability, and decision-making rather than scalability or speed.
+Statevector simulation is capped at n ≤ 10 to ensure reproducibility and computational honesty.
 
 ---
 
@@ -134,6 +144,17 @@ jupyter notebook experiments/experiments.ipynb
 
 ---
 
+## How to Read the Results Quickly
+
+Look for these three numbers:
+- **Cardinality satisfaction**: Should be ~100% (QAOA respects constraints)
+- **Beats classical rate**: Typically 0-20% at small n (quantum rarely wins)
+- **Within 1% rate**: 60-80% means competitive, not superior
+
+If "beats classical" is high across multiple configs, investigate further. If it's consistently low, classical methods are sufficient.
+
+---
+
 ## Interpreting the Results
 
 ### What does "TIE" or "Within 1%" mean?
@@ -150,7 +171,8 @@ At n=8:
 - Classical: ~0.0001s
 - QAOA: ~20-30s per trial
 
-This 200,000x slowdown means QAOA must find *significantly better* solutions to justify its use. A tie or small improvement is not enough.
+The large runtime gap highlights why **feasibility evaluation** is essential before attempting quantum optimization.
+This framework makes that trade-off explicit rather than hiding it.
 
 ### What does variance imply?
 
@@ -168,6 +190,37 @@ Classical solvers typically have *zero* variance when seeded. QAOA variance is a
 - **Worse than Classical**: % of trials significantly underperforming
 
 These metrics are *separate* because feasibility ≠ competitive performance.
+
+---
+
+## Example Use Case
+
+A student team considering QAOA for a logistics or portfolio selection problem can:
+
+1. Approximate their problem as subset selection with conflicts
+2. Estimate problem size, noise, and constraint uncertainty
+3. Run this framework to observe:
+   - Classical vs QAOA competitiveness
+   - Feasibility rates
+   - Solution stability
+4. Decide early whether quantum optimization is justified
+
+This prevents investing weeks into quantum methods that offer no practical benefit.
+
+---
+
+## What Makes This Different
+
+Most hackathon projects demonstrate *a result*.
+This project demonstrates *judgment*.
+
+Instead of showcasing quantum outputs, it evaluates:
+- Correctness
+- Stability
+- Feasibility
+- Decision criteria
+
+This mirrors how quantum research is evaluated in practice.
 
 ---
 
@@ -189,38 +242,6 @@ These metrics are *separate* because feasibility ≠ competitive performance.
 - Hardware runs on IBM Quantum / IonQ with noise modeling
 - Statistical significance testing (t-tests, confidence intervals)
 - Visualization suite (beat rate heatmaps, variance trends)
-
----
-
-## AI / Copilot Usage Guidelines
-
-### How AI Assistance Was Used
-
-GitHub Copilot was used as:
-- **Refactoring assistant**: Code structure, modularization
-- **Boilerplate generator**: File I/O, CLI argument parsing
-- **Linting helper**: Type hints, docstrings
-
-**NOT** used for:
-- Algorithm design (QAOA, QUBO formulation, classical solvers)
-- Result interpretation or claims
-- Mathematical correctness verification
-- Experimental design decisions
-
-### Explicit Copilot Instructions
-
-```
-Copilot instructions:
-- Preserve mathematical correctness in QUBO formulation and metrics
-- Do not optimize for speed at the cost of clarity
-- Never compare QUBO energy with real objective value
-- Maintain strict separation between classical and quantum solver logic
-- Prioritize readability and explicitness over clever tricks
-- All randomness must be seeded for reproducibility
-- Do not add claims of quantum advantage in comments or docstrings
-```
-
-This ensures AI-assisted code maintains research-grade rigor.
 
 ---
 
