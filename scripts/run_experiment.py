@@ -3,11 +3,16 @@ Quick end-to-end experiment runner.
 Demonstrates classical vs quantum comparison.
 """
 
+"""python scripts/run_experiment.py
+python scripts/generate_plots.py
+python scripts/run_stability_analysis.py --trials 5
+python scripts/run_parameter_sweep.py --quick"""
+
 import sys
 from pathlib import Path
 
 # Add src to path
-sys.path.insert(0, str(Path(__file__).parent / 'src'))
+sys.path.insert(0, str(Path(__file__).parent.parent / 'src'))
 
 from data_generator import generate_problem_instance
 from qubo_builder import build_qubo

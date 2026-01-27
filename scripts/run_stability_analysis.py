@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 # Add src to path
-sys.path.insert(0, str(Path(__file__).parent / 'src'))
+sys.path.insert(0, str(Path(__file__).parent.parent / 'src'))
 
 from data_generator import generate_problem_instance
 from qubo_builder import build_qubo

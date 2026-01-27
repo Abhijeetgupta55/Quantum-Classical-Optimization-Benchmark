@@ -27,7 +27,7 @@ This framework addresses these gaps. It enforces honest comparison by separating
 
 ## What This Framework Does (and Does NOT Do)
 
-### ✅ What it DOES
+### -> What it DOES
 
 - Generates controlled constrained optimization problems (subset selection with conflicts)
 - Solves them using:
@@ -108,7 +108,7 @@ pip install -r requirements.txt
 
 **1. Quick Demo (n=8, ~2 minutes)**
 ```bash
-python run_experiment.py
+python scripts/run_experiment.py
 ```
 - Runs classical baselines + 5 QAOA trials
 - Shows real objective stability metrics
@@ -117,26 +117,37 @@ python run_experiment.py
 **2. Stability Analysis (customizable)**
 ```bash
 # Default: n=8, k=3, 3 trials
-python run_stability_analysis.py
+python scripts/run_stability_analysis.py
 
 # Custom configuration (n ≤ 10 only)
-python run_stability_analysis.py --n 10 --k 3 --density 0.4 --noise 0.1 --trials 5
+python scripts/run_stability_analysis.py --n 10 --k 3 --density 0.4 --noise 0.1 --trials 5
 ```
 - Results saved to: `results/tables/stability_*.json`
 
 **3. Parameter Sweep (research-grade)**
 ```bash
 # Quick sweep: 8 configs, ~10-15 min
-python run_parameter_sweep.py --quick
+python scripts/run_parameter_sweep.py --quick
 
 # Full sweep: 27 configs, ~45-90 min
-python run_parameter_sweep.py
+python scripts/run_parameter_sweep.py
 ```
 - Systematic testing across n=[8,10], density=[0.2,0.4,0.6], noise=[0.0,0.1,0.3]
 - Auto-generates research interpretations
 - Results saved to: `results/sweeps/` (CSV + JSON + interpretation.txt)
 
-**4. Jupyter Notebook (interactive)**
+**4. Generate Visualizations**
+```bash
+python scripts/generate_plots.py
+```
+- Creates 4 publication-ready plots:
+  - Performance comparison (classical vs QAOA)
+  - Runtime comparison (log scale)
+  - QAOA stability across trials
+  - Success metrics dashboard
+- Saved to: `results/plots/`
+
+**5. Jupyter Notebook (interactive)**
 ```bash
 jupyter notebook experiments/experiments.ipynb
 ```
@@ -190,6 +201,113 @@ Classical solvers typically have *zero* variance when seeded. QAOA variance is a
 - **Worse than Classical**: % of trials significantly underperforming
 
 These metrics are *separate* because feasibility ≠ competitive performance.
+
+---
+
+## Why Test at Small Scales (n=8-10)?
+
+### The Value of Simulator-Feasible Testing
+
+**Common objection**: "Everyone knows classical wins at small scales. Why test?"
+
+**Answer**: Small-scale testing reveals **problem structure and algorithmic behavior**, providing decision signals for larger-scale investment.
+
+### What Small-Scale Results Tell Us
+
+**If classical dominates at n=8-10 (beats QAOA 85-95% of trials):**
+
+This provides **strong evidence** (not proof) that:
+- Problem structure favors greedy or local search approaches
+- Classical heuristics exploit problem-specific patterns effectively
+- QAOA finds no quantum-exploitable structure (tunneling, interference benefits)
+
+**Extrapolation logic**:
+- Classical methods *likely* remain competitive at n=50-100 for this problem class
+- Quantum investment shows low probability of advantage
+- Resources better allocated to classical optimization improvements
+
+**Important caveat**: This is heuristic inference based on structural indicators, not mathematical guarantee. Scaling behavior can exhibit surprises.
+
+---
+
+**If quantum wins or ties at n=8-10 (beats classical >30% consistently):**
+
+Before concluding quantum advantage, verify:
+1. **Statistical significance**: Gap size matters more than win/loss binary
+   - Winning by 0.1% is noise; winning by 10% is meaningful
+2. **Repeatability**: Consistent across different random seeds and problem instances
+3. **Classical baseline quality**: Ensure SA/genetic algorithms are well-tuned
+4. **Penalty sensitivity**: QAOA wins might be artifact of QUBO formulation
+
+**If verified**, this suggests:
+- Problem may have nonlocal structure quantum can exploit
+- Worth investigating at n=20-50 on quantum hardware (if available)
+- Rare but documented in certain dense frustrated QUBOs and spin-glass landscapes
+
+**Warning**: These cases are **uncommon** and usually show early indicators (high variance, tunneling-like behavior) your framework can detect.
+
+---
+
+### Known Exceptions (Rare Cases)
+
+There exist problem classes where classical dominates at small n but quantum becomes competitive at larger scales:
+- Certain spin-glass configurations with barrier width (not height) characteristics
+- Highly frustrated dense constraint graphs
+- Problems exhibiting quantum tunneling benefits unavailable classically
+
+**However**:
+- These do not appear accidentally in generic optimization
+- They require specific mathematical structure
+- Early testing often reveals variance patterns signaling potential quantum benefit
+
+**Your framework's value**: Detecting structural signals that inform scaling predictions.
+
+---
+
+### Cost-Benefit Analysis
+
+**Testing at n=8-10 costs:**
+- Runtime: 10-15 minutes
+- Infrastructure: $0 (local simulation)
+- Risk: None (reproducible, repeatable)
+
+**Skipping testing and assuming quantum helps costs:**
+- Quantum cloud time: $100k-500k
+- Engineering effort: 3-6 months
+- Opportunity cost: Forgone classical optimization improvements
+- Reputational risk: Overselling quantum capabilities
+
+**The framework's value**: Make the **$0 decision test** before the **$100k technology bet**.
+
+This is not hype—this is **engineering discipline**.
+
+---
+
+### Adapting to Your Problem
+
+The framework is a **template for methodology**, not just an n=8 result:
+
+```python
+# Adapt to YOUR problem structure
+def generate_your_problem(n, constraints):
+    # Your domain: routing, scheduling, portfolio, etc.
+    pass
+
+# Use framework's comparison methodology
+classical_baseline = solve_simulated_annealing(...)
+qaoa_stability = [solve_qaoa(...) for trial in range(10)]
+
+# Framework provides:
+# - Fair comparison metrics
+# - Stability measurement
+# - Variance quantification
+# - Decision criteria
+
+if beats_classical_rate < 0.15 and variance > classical_variance:
+    decision = "Classical methods recommended"
+```
+
+**Organizations customize for their domain**, gaining problem-specific insights in minutes rather than months.
 
 ---
 
@@ -273,9 +391,11 @@ quantum-feasibility-framework/
 │   └── sweeps/                 # Parameter sweep results
 ├── docs/
 │   └── problem_definition.md   # Full mathematical formulation
-├── run_experiment.py           # Quick demo script
-├── run_stability_analysis.py   # CLI for stability experiments
-├── run_parameter_sweep.py      # Systematic parameter sweeps
+├── scripts/
+│   ├── run_experiment.py           # Quick demo script
+│   ├── run_stability_analysis.py   # CLI for stability experiments
+│   ├── run_parameter_sweep.py      # Systematic parameter sweeps
+│   └── generate_plots.py           # Visualization generator
 ├── QUESTION.md                 # Core research question
 └── requirements.txt
 ```

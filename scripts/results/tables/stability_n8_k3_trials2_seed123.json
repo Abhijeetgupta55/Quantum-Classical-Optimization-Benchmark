@@ -1,0 +1,61 @@
+{
+  "problem": {
+    "n": 8,
+    "k": 3,
+    "conflict_density": 0.3,
+    "actual_density": 0.2857142857142857,
+    "noise_level": 0.1,
+    "seed": 123
+  },
+  "classical": {
+    "greedy": {
+      "energy": -3.9024230545367997,
+      "solver": "greedy",
+      "num_selected": 3,
+      "total_benefit": 3.9024230545367997,
+      "total_conflict": 0.0,
+      "acceptance_ratio": 1.0,
+      "runtime": 8.249282836914062e-05,
+      "feasible": true
+    },
+    "simulated_annealing": {
+      "energy": -3.9024230545367997,
+      "solver": "simulated_annealing",
+      "num_selected": 3,
+      "total_benefit": 3.9024230545367997,
+      "total_conflict": 0.0,
+      "runtime": 0.0065653324127197266,
+      "iterations": 180,
+      "acceptances": 27,
+      "improvements": 4,
+      "feasible": true
+    },
+    "best_method": "Greedy",
+    "best_energy": -3.9024230545367997
+  },
+  "qaoa": {
+    "num_trials": 2,
+    "depth": 1,
+    "stability": {
+      "num_runs": 2,
+      "mean_objective": 3.9024230545367997,
+      "std_objective": 0.0,
+      "min_objective": 3.9024230545367997,
+      "max_objective": 3.9024230545367997,
+      "variance_objective": 0.0,
+      "cardinality_satisfaction_rate": 1.0,
+      "mean_cardinality_violation": 0.0,
+      "max_cardinality_violation": 0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 1.0,
+      "worse_than_classical_rate": 0.0,
+      "classical_baseline": 3.9024230545367997,
+      "epsilon": 0.01,
+      "all_objectives": [
+        3.9024230545367997,
+        3.9024230545367997
+      ]
+    },
+    "num_successful": 2
+  }
+}
