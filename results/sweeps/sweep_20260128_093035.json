@@ -1,0 +1,250 @@
+[
+  {
+    "config": {
+      "n": 8,
+      "k": 2,
+      "density": 0.2,
+      "noise": 0.0,
+      "num_trials": 3,
+      "seed": 43
+    },
+    "classical": {
+      "method": "Greedy",
+      "objective": 2.5252277040466238,
+      "feasible": true
+    },
+    "qaoa": {
+      "mean_objective": 2.5252277040466238,
+      "std_objective": 0.0,
+      "best_objective": 2.5252277040466238,
+      "worst_objective": 2.5252277040466238,
+      "cardinality_satisfaction": 1.0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 1.0,
+      "worse_rate": 0.0,
+      "variance": 0.0
+    },
+    "gap": {
+      "mean": 0.0,
+      "best": 0.0,
+      "worst": 0.0
+    }
+  },
+  {
+    "config": {
+      "n": 8,
+      "k": 2,
+      "density": 0.2,
+      "noise": 0.1,
+      "num_trials": 3,
+      "seed": 44
+    },
+    "classical": {
+      "method": "Greedy",
+      "objective": 2.7601287798539493,
+      "feasible": true
+    },
+    "qaoa": {
+      "mean_objective": 2.760128779853949,
+      "std_objective": 4.440892098500626e-16,
+      "best_objective": 2.7601287798539493,
+      "worst_objective": 2.7601287798539493,
+      "cardinality_satisfaction": 1.0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 1.0,
+      "worse_rate": 0.0,
+      "variance": 1.9721522630525295e-31
+    },
+    "gap": {
+      "mean": -4.440892098500626e-16,
+      "best": 0.0,
+      "worst": 0.0
+    }
+  },
+  {
+    "config": {
+      "n": 8,
+      "k": 2,
+      "density": 0.4,
+      "noise": 0.0,
+      "num_trials": 3,
+      "seed": 45
+    },
+    "classical": {
+      "method": "Greedy",
+      "objective": 2.4618194832310856,
+      "feasible": true
+    },
+    "qaoa": {
+      "mean_objective": 2.3586583093820126,
+      "std_objective": 0.14589193116768767,
+      "best_objective": 2.4618194832310856,
+      "worst_objective": 2.1523359616838666,
+      "cardinality_satisfaction": 1.0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 0.6666666666666666,
+      "worse_rate": 0.3333333333333333,
+      "variance": 0.021284455579837314
+    },
+    "gap": {
+      "mean": -0.10316117384907297,
+      "best": 0.0,
+      "worst": -0.3094835215472189
+    }
+  },
+  {
+    "config": {
+      "n": 8,
+      "k": 2,
+      "density": 0.4,
+      "noise": 0.1,
+      "num_trials": 3,
+      "seed": 46
+    },
+    "classical": {
+      "method": "Greedy",
+      "objective": 2.650049324521376,
+      "feasible": true
+    },
+    "qaoa": {
+      "mean_objective": 2.5983827633065304,
+      "std_objective": 0.07306755159121452,
+      "best_objective": 2.650049324521376,
+      "worst_objective": 2.495049640876839,
+      "cardinality_satisfaction": 1.0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 0.6666666666666666,
+      "worse_rate": 0.3333333333333333,
+      "variance": 0.005338867095534795
+    },
+    "gap": {
+      "mean": -0.051666561214845697,
+      "best": 0.0,
+      "worst": -0.1549996836445371
+    }
+  },
+  {
+    "config": {
+      "n": 10,
+      "k": 3,
+      "density": 0.2,
+      "noise": 0.0,
+      "num_trials": 3,
+      "seed": 47
+    },
+    "classical": {
+      "method": "Greedy",
+      "objective": 4.002822329597617,
+      "feasible": true
+    },
+    "qaoa": {
+      "mean_objective": 3.9721558417972926,
+      "std_objective": 0.04336896295756757,
+      "best_objective": 4.002822329597617,
+      "worst_objective": 3.910822866196644,
+      "cardinality_satisfaction": 1.0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 0.6666666666666666,
+      "worse_rate": 0.3333333333333333,
+      "variance": 0.001880866948014868
+    },
+    "gap": {
+      "mean": -0.030666487800324216,
+      "best": 0.0,
+      "worst": -0.09199946340097265
+    }
+  },
+  {
+    "config": {
+      "n": 10,
+      "k": 3,
+      "density": 0.2,
+      "noise": 0.1,
+      "num_trials": 3,
+      "seed": 48
+    },
+    "classical": {
+      "method": "Greedy",
+      "objective": 3.9322661827319996,
+      "feasible": true
+    },
+    "qaoa": {
+      "mean_objective": 3.756558230544948,
+      "std_objective": 0.1872496430117024,
+      "best_objective": 3.9322661827319996,
+      "worst_objective": 3.497127216752056,
+      "cardinality_satisfaction": 1.0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 0.3333333333333333,
+      "worse_rate": 0.6666666666666666,
+      "variance": 0.03506242880800999
+    },
+    "gap": {
+      "mean": -0.17570795218705149,
+      "best": 0.0,
+      "worst": -0.4351389659799434
+    }
+  },
+  {
+    "config": {
+      "n": 10,
+      "k": 3,
+      "density": 0.4,
+      "noise": 0.0,
+      "num_trials": 3,
+      "seed": 49
+    },
+    "classical": {
+      "method": "SA",
+      "objective": 4.092319704201585,
+      "feasible": true
+    },
+    "qaoa": {
+      "mean_objective": 3.8273110913775152,
+      "std_objective": 0.20014966359466302,
+      "best_objective": 4.057588007420173,
+      "worst_objective": 3.5696270679779634,
+      "cardinality_satisfaction": 1.0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 0.3333333333333333,
+      "worse_rate": 0.6666666666666666,
+      "variance": 0.040059887837056773
+    },
+    "gap": {
+      "mean": -0.2650086128240696,
+      "best": -0.03473169678141197,
+      "worst": -0.5226926362236215
+    }
+  },
+  {
+    "config": {
+      "n": 10,
+      "k": 3,
+      "density": 0.4,
+      "noise": 0.1,
+      "num_trials": 3,
+      "seed": 50
+    },
+    "classical": {
+      "method": "Greedy",
+      "objective": 4.002050728307304,
+      "feasible": true
+    },
+    "qaoa": {
+      "mean_objective": 3.7777021301964537,
+      "std_objective": 0.2032680124162207,
+      "best_objective": 3.9214343201742743,
+      "worst_objective": 3.4902377502408113,
+      "cardinality_satisfaction": 1.0,
+      "beats_classical_rate": 0.0,
+      "within_epsilon_rate": 0.0,
+      "worse_rate": 1.0,
+      "variance": 0.04131788487164085
+    },
+    "gap": {
+      "mean": -0.22434859811085017,
+      "best": -0.08061640813302962,
+      "worst": -0.5118129780664926
+    }
+  }
+]

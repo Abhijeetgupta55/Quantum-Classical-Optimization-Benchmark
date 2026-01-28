@@ -1,0 +1,50 @@
+================================================================================
+PARAMETER SWEEP INTERPRETATION
+================================================================================
+
+OVERALL FINDINGS:
+--------------------------------------------------------------------------------
+Total configurations tested: 8
+QAOA beats classical (any trial): 0 / 8
+QAOA mean better than classical: 0 / 8
+Cardinality always satisfied: 8 / 8
+
+FINDINGS BY PROBLEM SIZE:
+--------------------------------------------------------------------------------
+n= 8: avg_gap=-0.0387, max_gap=+0.0000, beat_rate=0.0%
+n=10: avg_gap=-0.1739, max_gap=+0.0000, beat_rate=0.0%
+
+FINDINGS BY CONFLICT DENSITY:
+--------------------------------------------------------------------------------
+density=0.2: avg_gap=-0.0516, avg_variance=0.0092, beat_rate=0.0%
+density=0.4: avg_gap=-0.1610, avg_variance=0.0270, beat_rate=0.0%
+
+FINDINGS BY NOISE LEVEL:
+--------------------------------------------------------------------------------
+noise=0.0: avg_gap=-0.0997, avg_std=0.0974, beat_rate=0.0%
+noise=0.1: avg_gap=-0.1129, avg_std=0.1159, beat_rate=0.0%
+
+CRITICAL INSIGHTS:
+--------------------------------------------------------------------------------
+• High variance (>75th percentile) occurs at:
+  - Mean density: 0.40
+  - Mean noise: 0.05
+
+• Best quantum advantage observed:
+  - Config: n=8.0, density=0.2, noise=0.0
+  - Gap: +0.0000
+  - Beat rate: 0.0%
+
+• Classical clearly dominates in 6 configs:
+  - Common density range: 0.2 - 0.4
+  - Common noise range: 0.0 - 0.1
+
+================================================================================
+HONEST VERDICT:
+================================================================================
+QAOA shows no practical advantage at this scale.
+
+Overall beat rate: 0.0%
+Mean performance gap: -0.1063
+QAOA variance (mean): 0.0181
+

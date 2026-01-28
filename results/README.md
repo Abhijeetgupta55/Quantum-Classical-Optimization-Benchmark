@@ -60,8 +60,8 @@ python scripts/run_stability_analysis.py --trials 5
    - Highlights 200,000x speedup of classical
 
 3. **`qaoa_stability.png`**
-   - Two-panel plot:
-     - Left: Trial-by-trial performance
+   - Two panel plot:
+     - Left: Trial by trial performance
      - Right: Objective value distribution
    - Shows variance across QAOA runs
 
@@ -82,7 +82,7 @@ python scripts/generate_plots.py
 
 ## `/sweeps/` - Parameter Sweep Results
 
-**Contains**: Comprehensive multi-configuration experiments
+**Contains**: Comprehensive multi configuration experiments
 
 **Files**:
 
@@ -94,7 +94,7 @@ python scripts/generate_plots.py
    - Same data in JSON format for programmatic analysis
 
 3. **`interpretation_YYYYMMDD_HHMMSS.txt`**
-   - **Auto-generated research insights**
+   - **Auto generated research insights**
    - Identifies trends (e.g., "QAOA struggles at high conflict density")
    - Provides actionable conclusions
 
@@ -161,7 +161,7 @@ python scripts/run_parameter_sweep.py --quick
    - Shows quantum variance problem
 
 4. **Key metrics**: Use `plots/success_metrics.png`
-   - One-slide summary of competitive success
+   - One slide summary of competitive success
 
 ### For Reports:
 
@@ -217,7 +217,7 @@ import pandas as pd
 # Load sweep data
 df = pd.read_csv('results/sweeps/sweep_results_YYYYMMDD_HHMMSS.csv')
 
-# Filter high-density problems
+# Filter high density problems
 high_density = df[df['density'] >= 0.4]
 
 # Calculate win rate

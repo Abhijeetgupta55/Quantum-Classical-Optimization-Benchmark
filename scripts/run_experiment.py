@@ -24,7 +24,6 @@ from metrics import (
     calculate_objective_value
 )
 
-# Optional: QAOA (comment out if Qiskit not installed)
 try:
     from qaoa_solver import solve_qaoa
     QAOA_AVAILABLE = True
@@ -85,7 +84,7 @@ def main():
     
     print()
     
-    # Quantum solver (if available)
+    # Quantum solver 
     if QAOA_AVAILABLE:
         print("Running QAOA solver (multiple trials for stability analysis)...")
         

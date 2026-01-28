@@ -46,5 +46,5 @@ The objective function consists of three components:
 
 **Approximate penalties**
 - Conflict costs may have estimation errors
-- Models real-world scenarios where exact relationships are unknown
+- Models real world scenarios where exact relationships are unknown
 - Enables testing robustness of optimization approaches
