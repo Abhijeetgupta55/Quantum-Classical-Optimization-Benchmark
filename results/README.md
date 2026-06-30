@@ -6,7 +6,48 @@ This folder contains all experimental outputs from the Quantum Feasibility Frame
 
 ---
 
-## Folder Structure
+## Research-grade result directories (current)
+
+These back the headline claims (exact ground truth, bootstrap CIs, effect sizes):
+
+```
+results/
+├── benchmarks/      # Statistical benchmark: normalised approximation ratio per
+│                    #   method vs exact optimum, bootstrap 95% CIs, variance split
+│                    #   -> scripts/run_benchmark.py
+├── depth_scaling/   # Approximation ratio vs QAOA depth p, per mixer
+│                    #   -> scripts/run_depth_scaling.py
+├── penalty_sweep/   # Feasibility & quality vs cardinality-penalty strength
+│                    #   -> scripts/run_penalty_sweep.py
+├── noise_study/     # Ideal vs noisy vs noisy+mitigation (Aer device model)
+│                    #   -> scripts/run_noise_study.py
+├── predictor/       # Feasibility predictor: small-n GO/NO-GO vs large-n outcome,
+│                    #   plus heldout_*.{json,csv} (leave-one-family-out, #5)
+│                    #   -> scripts/run_predictor_validation.py [--heldout]
+├── hard_regime/     # Frustrated mixed-sign instances: where does classical
+│                    #   leave headroom? greedy/SA/CP-SAT vs n  -> run_hard_regime.py
+├── transfer/        # QAOA angle transferability: donor angles -> larger targets,
+│                    #   expected approximation ratio vs p  -> run_transfer.py
+├── hardware/        # Real IBM-device runs vs noise-model prediction (needs token)
+│                    #   -> scripts/run_hardware.py
+└── plots/           # benchmark_approximation_ratio.png, depth_scaling.png
+                     #   -> scripts/generate_benchmark_plots.py
+```
+
+Primary metric (pre-committed): **normalised approximation ratio**
+r = (f − C_min)/(C_max − C_min) ∈ [0,1], 1.0 = exact optimum.
+
+## Legacy directories
+
+`tables/` and `sweeps/` hold outputs from the original single-instance scripts
+(`run_stability_analysis.py`, `run_parameter_sweep.py`). They are retained for
+continuity but superseded by `benchmarks/` (multi-instance, ground-truth). The
+old "n>10 size guard" no longer applies — the new harness scales further and is
+bounded only by exact-simulation memory and ground-truth tractability.
+
+---
+
+## Folder Structure (legacy detail)
 
 ```
 results/
