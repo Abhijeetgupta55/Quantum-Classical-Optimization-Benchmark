@@ -394,6 +394,115 @@ def calculate_approximation_ratio(
     return obtained_value / optimal_value
 
 
+def approximation_ratio(
+    obtained_objective: float,
+    optimal_objective: float,
+    shift: Optional[float] = None,
+) -> float:
+    """
+    True approximation ratio against ground truth (from exact_solver).
+
+    For a MAXIMISATION objective the ratio is obtained / optimal, and lies in
+    (-inf, 1] with 1.0 == optimal. Because our objective (benefit - conflict)
+    can be negative, a raw ratio is ill-behaved near zero; pass ``shift`` to
+    move both values onto a common positive scale (e.g. the worst feasible
+    objective) so the ratio is interpretable. When ``shift`` is None the plain
+    ratio is returned.
+    """
+    if shift is not None:
+        obtained_objective = obtained_objective - shift
+        optimal_objective = optimal_objective - shift
+    if optimal_objective == 0:
+        return 1.0 if abs(obtained_objective) < 1e-12 else float("inf")
+    return obtained_objective / optimal_objective
+
+
+def bootstrap_ci(
+    values: List[float],
+    statistic=np.mean,
+    confidence: float = 0.95,
+    n_resamples: int = 10_000,
+    seed: Optional[int] = None,
+) -> Dict:
+    """
+    Non-parametric bootstrap confidence interval for a statistic.
+
+    Returns {'point', 'lo', 'hi', 'confidence'}. Used to report mean
+    approximation ratio with a 95% CI instead of a bare point estimate — the
+    difference between an anecdote and a measurement.
+    """
+    arr = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    point = float(statistic(arr))
+    if len(arr) < 2:
+        return {"point": point, "lo": point, "hi": point,
+                "confidence": confidence, "n": int(len(arr))}
+    boot = np.empty(n_resamples)
+    n = len(arr)
+    for b in range(n_resamples):
+        boot[b] = statistic(arr[rng.integers(0, n, n)])
+    alpha = (1 - confidence) / 2
+    lo, hi = np.quantile(boot, [alpha, 1 - alpha])
+    return {"point": point, "lo": float(lo), "hi": float(hi),
+            "confidence": confidence, "n": int(n)}
+
+
+def cohens_d(a: List[float], b: List[float]) -> float:
+    """
+    Cohen's d effect size between two samples (a vs b), using pooled SD.
+    Reports the *magnitude* of a difference, not just its sign — a 0.1% win and
+    a 10% win are statistically very different stories.
+    """
+    a = np.asarray(a, dtype=float)
+    b = np.asarray(b, dtype=float)
+    na, nb = len(a), len(b)
+    if na < 2 or nb < 2:
+        return 0.0
+    sp = np.sqrt(((na - 1) * a.var(ddof=1) + (nb - 1) * b.var(ddof=1)) / (na + nb - 2))
+    if sp == 0:
+        return 0.0
+    return float((a.mean() - b.mean()) / sp)
+
+
+def variance_decomposition(
+    ratios_by_instance: Dict[int, List[float]],
+) -> Dict:
+    """
+    Separate the two variances a reviewer will ask about:
+      - between-instance variance: how much the *problem* matters
+      - within-instance (seed-to-seed) variance: how much QAOA's *randomness*
+        matters for a fixed problem
+
+    Input maps instance_id -> list of approximation ratios (one per QAOA seed).
+    Returns the two variance components and the intraclass-correlation-style
+    fraction of total variance explained by the instance.
+    """
+    instance_means = []
+    within_vars = []
+    all_values = []
+    for _, vals in ratios_by_instance.items():
+        v = np.asarray(vals, dtype=float)
+        if len(v) == 0:
+            continue
+        instance_means.append(v.mean())
+        if len(v) > 1:
+            within_vars.append(v.var(ddof=1))
+        all_values.extend(v.tolist())
+
+    between = float(np.var(instance_means, ddof=1)) if len(instance_means) > 1 else 0.0
+    within = float(np.mean(within_vars)) if within_vars else 0.0
+    total = between + within
+    return {
+        "between_instance_variance": between,
+        "within_instance_variance": within,
+        "total_variance": total,
+        "fraction_instance": (between / total) if total > 0 else 0.0,
+        "fraction_seed": (within / total) if total > 0 else 0.0,
+        "grand_mean": float(np.mean(all_values)) if all_values else 0.0,
+        "num_instances": len(instance_means),
+    }
+
+
 def generate_performance_report(
     classical_results: Dict,
     quantum_results: Dict,

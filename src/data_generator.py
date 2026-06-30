@@ -8,8 +8,7 @@ Synthetic = controlled, enabling scientific parameter sweeps.
 
 import numpy as np
 from typing import Tuple, Optional
-
-
+        
 def generate_problem_instance(
     n: int,
     k: int,
@@ -86,6 +85,54 @@ def generate_problem_instance(
     
     return noisy_benefits, conflicts
 
+
+
+def generate_hard_instance(
+    n: int,
+    k: int,
+    conflict_density: float = 0.8,
+    frustration: float = 0.5,
+    benefit_spread: float = 0.05,
+    weight_scale: float = 1.0,
+    seed: Optional[int] = None,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Generate a STRUCTURALLY HARD instance, designed to leave real headroom for
+    classical heuristics (greedy / simulated annealing) so that a quantum
+    comparison becomes meaningful.
+
+    Two hardness levers:
+    - **Near-uniform benefits** (small ``benefit_spread``): the linear term
+      carries almost no signal, so greedy's "sort by benefit" strategy is
+      blind and the optimum is decided by the quadratic interactions.
+    - **Frustration** (``frustration`` in [0,1]): a fraction of edges are
+      *synergies* (negative cost = bonus for choosing both) and the rest are
+      *penalties* (positive cost). Mixed-sign dense couplings create a
+      spin-glass-like landscape with many local optima that trap local search.
+
+    This is the heaviest-k-subgraph in its hard regime; CP-SAT still gives exact
+    ground truth, but greedy/SA increasingly fall short as n and density grow.
+
+    Returns (benefits, conflicts) with conflicts symmetric and possibly negative.
+    """
+    rng = np.random.default_rng(seed)
+
+    # Flat, uninformative benefits centred at 1.0.
+    benefits = 1.0 + rng.uniform(-benefit_spread, benefit_spread, size=n)
+
+    conflicts = np.zeros((n, n))
+    edges = [(i, j) for i in range(n) for j in range(i + 1, n)]
+    num_edges = int(conflict_density * len(edges))
+    if num_edges > 0 and edges:
+        chosen = rng.choice(len(edges), size=min(num_edges, len(edges)), replace=False)
+        for idx in chosen:
+            i, j = edges[idx]
+            magnitude = rng.uniform(0.5, 2.0) * weight_scale
+            # With prob `frustration` this edge is a synergy (negative cost).
+            sign = -1.0 if rng.random() < frustration else 1.0
+            w = sign * magnitude
+            conflicts[i, j] = conflicts[j, i] = w
+    return benefits, conflicts
 
 
 def generate_problem_suite(
