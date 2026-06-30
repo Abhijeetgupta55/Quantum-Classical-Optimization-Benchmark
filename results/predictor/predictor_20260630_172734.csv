@@ -1,0 +1,6 @@
+density,noise,predicted,actual,correct,small_n_beat_rate,large_n_beat_rate,small_n_headroom,rationale
+0.2,0.0,NO-GO,NO-GO,True,0.0,0.0,0.0,beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)
+0.4,0.0,NO-GO,NO-GO,True,0.0,0.0,0.0,beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)
+0.6,0.0,NO-GO,NO-GO,True,0.0,0.125,0.0,beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)
+0.4,0.2,NO-GO,NO-GO,True,0.0,0.0,0.0,beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)
+0.6,0.2,NO-GO,NO-GO,True,0.0,0.0,0.0,beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)

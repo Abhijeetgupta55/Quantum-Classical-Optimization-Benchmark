@@ -1,0 +1,6 @@
+density,kind,predicted,actual,correct,small_n_beat_rate,small_n_headroom,small_n_greedy_headroom,large_n_beat_rate,fitted_beat_thr,fitted_headroom_thr
+0.2,standard,NO-GO,NO-GO,True,0.0,0.0,0.028955558391689618,0.0,0.3,0.02
+0.4,standard,NO-GO,NO-GO,True,0.0,0.0,0.04643718469066904,0.0,0.3,0.02
+0.6,standard,NO-GO,NO-GO,True,0.0,0.0,0.080504352848498,0.125,0.3,0.02
+0.85,hard,NO-GO,NO-GO,True,0.0,0.0,0.5226291670173953,0.125,0.3,0.02
+0.9,hard,NO-GO,NO-GO,True,0.0,0.0,0.2881904236210596,0.0,0.3,0.02

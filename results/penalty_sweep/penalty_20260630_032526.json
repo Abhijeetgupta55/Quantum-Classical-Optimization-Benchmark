@@ -1,0 +1,35 @@
+{
+  "suggested_penalty_mean": 8.676839703200038,
+  "sweep": [
+    {
+      "penalty": 0.5,
+      "feasible_fraction": 0.199951171875,
+      "approx_ratio": 1.0
+    },
+    {
+      "penalty": 1.0,
+      "feasible_fraction": 0.21893310546875,
+      "approx_ratio": 1.0
+    },
+    {
+      "penalty": 2.0,
+      "feasible_fraction": 0.209197998046875,
+      "approx_ratio": 1.0
+    },
+    {
+      "penalty": 4.0,
+      "feasible_fraction": 0.212738037109375,
+      "approx_ratio": 1.0
+    },
+    {
+      "penalty": 8.0,
+      "feasible_fraction": 0.1994476318359375,
+      "approx_ratio": 0.992256174766878
+    },
+    {
+      "penalty": 16.0,
+      "feasible_fraction": 0.2046661376953125,
+      "approx_ratio": 0.985307126326457
+    }
+  ]
+}

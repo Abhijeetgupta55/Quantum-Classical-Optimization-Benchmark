@@ -1,0 +1,20 @@
+[
+  {
+    "condition": "ideal",
+    "approx_ratio": 1.0,
+    "sampled_feasible_fraction": 1.0,
+    "cardinality_rate": 1.0
+  },
+  {
+    "condition": "noisy",
+    "approx_ratio": 1.0,
+    "sampled_feasible_fraction": 0.6188151041666666,
+    "cardinality_rate": 1.0
+  },
+  {
+    "condition": "noisy+mitigation",
+    "approx_ratio": 1.0,
+    "sampled_feasible_fraction": 0.6172892252604166,
+    "cardinality_rate": 1.0
+  }
+]

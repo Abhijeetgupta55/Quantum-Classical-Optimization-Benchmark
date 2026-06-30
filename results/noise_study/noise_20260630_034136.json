@@ -1,0 +1,17 @@
+[
+  {
+    "condition": "ideal",
+    "approx_ratio": 1.0,
+    "cardinality_rate": 1.0
+  },
+  {
+    "condition": "noisy",
+    "approx_ratio": 1.0,
+    "cardinality_rate": 1.0
+  },
+  {
+    "condition": "noisy+mitigation",
+    "approx_ratio": 1.0,
+    "cardinality_rate": 1.0
+  }
+]
