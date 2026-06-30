@@ -1,0 +1,132 @@
+[
+  {
+    "methods": {
+      "greedy": {
+        "mean_ratio": 0.9445925895906782,
+        "ci95_lo": 0.910878732244385,
+        "ci95_hi": 0.9762871940043342,
+        "n_instances": 25,
+        "mean_runtime": 0.0001561450958251953
+      },
+      "sa": {
+        "mean_ratio": 1.0,
+        "ci95_lo": 1.0,
+        "ci95_hi": 1.0,
+        "n_instances": 25,
+        "mean_runtime": 0.6117313385009766
+      },
+      "cpsat": {
+        "mean_ratio": 1.0,
+        "ci95_lo": 1.0,
+        "ci95_hi": 1.0,
+        "n_instances": 25,
+        "mean_runtime": 0.02035496711730957
+      },
+      "qaoa_xy": {
+        "mean_ratio": 1.0,
+        "ci95_lo": 1.0,
+        "ci95_hi": 1.0,
+        "n_instances": 25,
+        "mean_cardinality_rate": 1.0,
+        "mean_feasible_fraction": 1.0,
+        "between_instance_variance": 4.108650548026103e-33,
+        "within_instance_seed_variance": 0.0,
+        "fraction_variance_from_instance": 1.0,
+        "mean_runtime": 0.0
+      },
+      "qaoa_x": {
+        "mean_ratio": 0.99959932448463,
+        "ci95_lo": 0.9987979734538898,
+        "ci95_hi": 1.0,
+        "n_instances": 25,
+        "mean_cardinality_rate": 1.0,
+        "mean_feasible_fraction": 0.16714518229166667,
+        "between_instance_variance": 4.0135217154264005e-06,
+        "within_instance_seed_variance": 1.2040565146279245e-05,
+        "fraction_variance_from_instance": 0.2499999999999993,
+        "mean_runtime": 0.0
+      }
+    },
+    "effect_size_qaoa_vs_classical": {
+      "comparison": "qaoa_xy vs sa",
+      "cohens_d": 0.0,
+      "mean_gap": 0.0,
+      "qaoa_beats_classical_instance_rate": 0.0
+    },
+    "config": {
+      "n": 8,
+      "k": 3,
+      "density": 0.3,
+      "noise": 0.0,
+      "n_instances": 25,
+      "qaoa_seeds": 3,
+      "p": 1
+    },
+    "wall_time_s": 1146.5546131134033
+  },
+  {
+    "methods": {
+      "greedy": {
+        "mean_ratio": 0.9294174457639255,
+        "ci95_lo": 0.9004819448375379,
+        "ci95_hi": 0.95710923521233,
+        "n_instances": 25,
+        "mean_runtime": 6.0567855834960936e-05
+      },
+      "sa": {
+        "mean_ratio": 1.0,
+        "ci95_lo": 1.0,
+        "ci95_hi": 1.0,
+        "n_instances": 25,
+        "mean_runtime": 0.6224206256866455
+      },
+      "cpsat": {
+        "mean_ratio": 1.0,
+        "ci95_lo": 1.0,
+        "ci95_hi": 1.0,
+        "n_instances": 25,
+        "mean_runtime": 0.02007002830505371
+      },
+      "qaoa_xy": {
+        "mean_ratio": 0.9982206282928532,
+        "ci95_lo": 0.9946618848785596,
+        "ci95_hi": 1.0,
+        "n_instances": 25,
+        "mean_cardinality_rate": 1.0,
+        "mean_feasible_fraction": 1.0,
+        "between_instance_variance": 7.91540918048624e-05,
+        "within_instance_seed_variance": 6.7392361749245245e-06,
+        "fraction_variance_from_instance": 0.9215394683914162,
+        "mean_runtime": 0.0
+      },
+      "qaoa_x": {
+        "mean_ratio": 0.9921647747590854,
+        "ci95_lo": 0.9859084667358824,
+        "ci95_hi": 0.9973974248101343,
+        "n_instances": 25,
+        "mean_cardinality_rate": 1.0,
+        "mean_feasible_fraction": 0.17365234375,
+        "between_instance_variance": 0.00022590313892507325,
+        "within_instance_seed_variance": 0.0004755339628524657,
+        "fraction_variance_from_instance": 0.32205758485344355,
+        "mean_runtime": 0.0
+      }
+    },
+    "effect_size_qaoa_vs_classical": {
+      "comparison": "qaoa_xy vs sa",
+      "cohens_d": -0.28284271247462234,
+      "mean_gap": -0.0017793717071468151,
+      "qaoa_beats_classical_instance_rate": 0.0
+    },
+    "config": {
+      "n": 8,
+      "k": 3,
+      "density": 0.6,
+      "noise": 0.0,
+      "n_instances": 25,
+      "qaoa_seeds": 3,
+      "p": 1
+    },
+    "wall_time_s": 1138.511712551117
+  }
+]

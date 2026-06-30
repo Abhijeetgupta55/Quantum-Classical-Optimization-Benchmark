@@ -1,0 +1,79 @@
+{
+  "learned": {
+    "theta_median": [
+      0.5054651449596097,
+      1.0846064341795094,
+      1.439758222142673,
+      0.4127313032885626
+    ],
+    "theta_mean": [
+      0.2812065899468477,
+      0.9102403255652431,
+      1.4549938092964656,
+      0.4393547520035443
+    ],
+    "theta_std": [
+      0.682638958083054,
+      1.2982371944351905,
+      0.9649021000467011,
+      1.02304712332509
+    ],
+    "n_donors": 8,
+    "n_donor": 8,
+    "p": 2,
+    "mixer": "xy",
+    "angle_concentration_std": 0.9922063439725088
+  },
+  "config": {
+    "donor_n": 8,
+    "sizes": [
+      8,
+      12,
+      16
+    ],
+    "k_fraction": 0.375,
+    "density": 0.5,
+    "noise": 0.0,
+    "p": 2,
+    "mixer": "xy",
+    "donors": 8,
+    "targets": 8,
+    "kind": "standard",
+    "frustration": 0.6
+  },
+  "curve": [
+    {
+      "n": 8,
+      "k": 3,
+      "transferred_ratio": 0.13775509620800067,
+      "transferred_ci_lo": 0.06991318910616123,
+      "transferred_ci_hi": 0.20300162034209743,
+      "reoptimised_ratio": 0.40223013450691936,
+      "random_ratio": 0.15507132873067042,
+      "transfer_gap": 0.2644750382989187,
+      "transfer_efficiency": -0.07006115953783178
+    },
+    {
+      "n": 12,
+      "k": 4,
+      "transferred_ratio": -0.056939271361056636,
+      "transferred_ci_lo": -0.11308647487198384,
+      "transferred_ci_hi": 0.0010608582094695992,
+      "reoptimised_ratio": 0.15713358679482614,
+      "random_ratio": -0.03190815790211221,
+      "transfer_gap": 0.21407285815588278,
+      "transfer_efficiency": -0.13241050805510166
+    },
+    {
+      "n": 16,
+      "k": 6,
+      "transferred_ratio": 0.2826817772246513,
+      "transferred_ci_lo": 0.242778380571133,
+      "transferred_ci_hi": 0.3247792154336659,
+      "reoptimised_ratio": 0.43006927641089104,
+      "random_ratio": 0.2973855983445916,
+      "transfer_gap": 0.14738749918623972,
+      "transfer_efficiency": -0.11081861261483175
+    }
+  ]
+}

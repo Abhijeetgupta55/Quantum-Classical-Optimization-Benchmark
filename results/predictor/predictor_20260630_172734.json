@@ -1,0 +1,61 @@
+{
+  "accuracy": 1.0,
+  "n_families": 5,
+  "results": [
+    {
+      "density": 0.2,
+      "noise": 0.0,
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "large_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "rationale": "beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)"
+    },
+    {
+      "density": 0.4,
+      "noise": 0.0,
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "large_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "rationale": "beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)"
+    },
+    {
+      "density": 0.6,
+      "noise": 0.0,
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "large_n_beat_rate": 0.125,
+      "small_n_headroom": 0.0,
+      "rationale": "beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)"
+    },
+    {
+      "density": 0.4,
+      "noise": 0.2,
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "large_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "rationale": "beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)"
+    },
+    {
+      "density": 0.6,
+      "noise": 0.2,
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "large_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "rationale": "beat_rate=0.00 (< 0.3); classical_headroom=0.000 (< 0.02)"
+    }
+  ]
+}

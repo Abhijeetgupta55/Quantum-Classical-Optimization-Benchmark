@@ -1,0 +1,4 @@
+condition,approx_ratio,sampled_feasible_fraction,cardinality_rate
+ideal,1.0,1.0,1.0
+noisy,1.0,0.6188151041666666,1.0
+noisy+mitigation,1.0,0.6172892252604166,1.0

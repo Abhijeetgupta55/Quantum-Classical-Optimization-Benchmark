@@ -1,0 +1,4 @@
+condition,approx_ratio,cardinality_rate
+ideal,1.0,1.0
+noisy,1.0,1.0
+noisy+mitigation,1.0,1.0

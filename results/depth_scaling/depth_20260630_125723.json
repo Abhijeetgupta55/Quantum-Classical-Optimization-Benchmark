@@ -1,0 +1,56 @@
+[
+  {
+    "mixer": "qaoa_xy",
+    "p": 1,
+    "mean_ratio": 1.0,
+    "ci95_lo": 1.0,
+    "ci95_hi": 1.0,
+    "cardinality_rate": 1.0,
+    "classical_ratio": 1.0
+  },
+  {
+    "mixer": "qaoa_xy",
+    "p": 2,
+    "mean_ratio": 1.0,
+    "ci95_lo": 1.0,
+    "ci95_hi": 1.0,
+    "cardinality_rate": 1.0,
+    "classical_ratio": 1.0
+  },
+  {
+    "mixer": "qaoa_xy",
+    "p": 3,
+    "mean_ratio": 1.0,
+    "ci95_lo": 1.0,
+    "ci95_hi": 1.0,
+    "cardinality_rate": 1.0,
+    "classical_ratio": 1.0
+  },
+  {
+    "mixer": "qaoa_x",
+    "p": 1,
+    "mean_ratio": 0.9899388926972114,
+    "ci95_lo": 0.9794514046874221,
+    "ci95_hi": 0.9986671472098732,
+    "cardinality_rate": 1.0,
+    "classical_ratio": 1.0
+  },
+  {
+    "mixer": "qaoa_x",
+    "p": 2,
+    "mean_ratio": 0.9945704136432689,
+    "ci95_lo": 0.9889420540339784,
+    "ci95_hi": 0.999144964158694,
+    "cardinality_rate": 1.0,
+    "classical_ratio": 1.0
+  },
+  {
+    "mixer": "qaoa_x",
+    "p": 3,
+    "mean_ratio": 0.9740201834453249,
+    "ci95_lo": 0.931499485052923,
+    "ci95_hi": 1.0,
+    "cardinality_rate": 1.0,
+    "classical_ratio": 1.0
+  }
+]

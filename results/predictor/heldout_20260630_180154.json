@@ -1,0 +1,73 @@
+{
+  "accuracy": 1.0,
+  "n_families": 5,
+  "results": [
+    {
+      "density": 0.2,
+      "kind": "standard",
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "small_n_greedy_headroom": 0.028955558391689618,
+      "large_n_beat_rate": 0.0,
+      "fitted_beat_thr": 0.3,
+      "fitted_headroom_thr": 0.02
+    },
+    {
+      "density": 0.4,
+      "kind": "standard",
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "small_n_greedy_headroom": 0.04643718469066904,
+      "large_n_beat_rate": 0.0,
+      "fitted_beat_thr": 0.3,
+      "fitted_headroom_thr": 0.02
+    },
+    {
+      "density": 0.6,
+      "kind": "standard",
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "small_n_greedy_headroom": 0.080504352848498,
+      "large_n_beat_rate": 0.125,
+      "fitted_beat_thr": 0.3,
+      "fitted_headroom_thr": 0.02
+    },
+    {
+      "density": 0.85,
+      "kind": "hard",
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "small_n_greedy_headroom": 0.5226291670173953,
+      "large_n_beat_rate": 0.125,
+      "fitted_beat_thr": 0.3,
+      "fitted_headroom_thr": 0.02
+    },
+    {
+      "density": 0.9,
+      "kind": "hard",
+      "predicted": "NO-GO",
+      "actual": "NO-GO",
+      "correct": true,
+      "small_n_beat_rate": 0.0,
+      "small_n_headroom": 0.0,
+      "small_n_greedy_headroom": 0.2881904236210596,
+      "large_n_beat_rate": 0.0,
+      "fitted_beat_thr": 0.3,
+      "fitted_headroom_thr": 0.02
+    }
+  ],
+  "degenerate": true,
+  "note": "All families share one outcome label; high accuracy is expected and NOT strong evidence \u2014 a GO case requires a regime with classical headroom (see docs/limitations.md)."
+}
