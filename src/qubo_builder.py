@@ -17,6 +17,29 @@ import numpy as np
 from typing import Tuple, Dict
 
 
+def suggested_penalty(
+    benefits: np.ndarray,
+    conflicts: np.ndarray,
+    margin: float = 1.0,
+) -> float:
+    """
+    Principled cardinality-penalty strength instead of a magic number.
+
+    For the penalty (Σx - k)^2 to enforce feasibility, P must exceed the largest
+    objective swing a single flip can produce; otherwise the optimiser can profit
+    by violating the constraint. We use
+
+        P = margin * ( max_i b_i + Σ_j max(c_ij, 0) )
+
+    i.e. the most any one variable can change the objective, scaled by ``margin``.
+    A penalty *sweep* (see scripts/run_penalty_sweep.py) validates this choice
+    empirically rather than asserting it.
+    """
+    max_benefit = float(np.max(benefits)) if len(benefits) else 0.0
+    max_conflict_row = float(np.max(conflicts.sum(axis=1))) if conflicts.size else 0.0
+    return margin * (max_benefit + max_conflict_row)
+
+
 def build_qubo(
     benefits: np.ndarray,
     conflicts: np.ndarray,
@@ -48,7 +71,7 @@ def build_qubo(
     # -------------------------------------------------
     for i in range(n):
         for j in range(i + 1, n):
-            if conflicts[i, j] > 0:
+            if conflicts[i, j] != 0:  # supports synergies (negative) and penalties
                 Q[i, j] += conflicts[i, j]
 
     # -------------------------------------------------

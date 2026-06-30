@@ -96,88 +96,133 @@ def solve_greedy(
 # Simulated Annealing Solver
 # ============================================================
 
+def _auto_initial_temp(
+    benefits: np.ndarray,
+    conflicts: np.ndarray,
+    k: int,
+    n_samples: int = 50,
+    accept_prob: float = 0.8,
+    rng: Optional[np.random.Generator] = None,
+) -> float:
+    """
+    Calibrate the starting temperature so that the *average uphill move* is
+    accepted with probability ``accept_prob`` (a standard SA warm-up). This
+    removes ``initial_temp`` as a magic number and makes the schedule
+    instance-adaptive — important for a baseline a reviewer must trust.
+    """
+    if rng is None:
+        rng = np.random.default_rng()
+    n = len(benefits)
+    deltas = []
+    sol = np.zeros(n, dtype=int)
+    sol[rng.choice(n, size=k, replace=False)] = 1
+    e = _calculate_energy(sol, benefits, conflicts)
+    for _ in range(n_samples):
+        nb = sol.copy()
+        si = rng.choice(np.flatnonzero(nb == 1))
+        ui = rng.choice(np.flatnonzero(nb == 0))
+        nb[si], nb[ui] = 0, 1
+        de = _calculate_energy(nb, benefits, conflicts) - e
+        if de > 0:
+            deltas.append(de)
+        sol, e = nb, _calculate_energy(nb, benefits, conflicts)
+    if not deltas:
+        return 1.0
+    avg_uphill = float(np.mean(deltas))
+    # exp(-avg/ T) = accept_prob  =>  T = -avg / ln(accept_prob)
+    return max(avg_uphill / (-np.log(accept_prob)), 1e-6)
+
+
 def solve_simulated_annealing(
     benefits: np.ndarray,
     conflicts: np.ndarray,
     k: int,
-    max_iterations: int = 1000,
-    initial_temp: float = 1.0,
-    cooling_rate: float = 0.95,
+    max_iterations: int = 2000,
+    initial_temp: Optional[float] = None,
+    cooling_rate: float = 0.98,
+    num_restarts: int = 5,
     seed: Optional[int] = None
 ) -> Tuple[np.ndarray, float, Dict]:
     """
-    Simulated annealing solver with hard cardinality constraint.
+    Simulated annealing with a documented, fair tuning protocol.
 
-    Notes:
-    - Initialization intentionally ignores conflicts
-      to test annealing's ability to escape poor starts.
-    - Temperature floor prevents numerical instability.
+    Protocol (so a negative result is trustworthy, not under-tuned):
+    - **Initial temperature**: auto-calibrated per instance so the average
+      uphill swap is accepted with probability ~0.8 at the start
+      (``initial_temp=None``). A fixed value can still be forced.
+    - **Cooling**: geometric, T <- cooling_rate * T (default 0.98, slow), with
+      a numerical floor.
+    - **Neighbourhood**: swap one selected item for one unselected item, which
+      preserves the hard cardinality constraint Σx = k by construction.
+    - **Restarts**: ``num_restarts`` independent runs from random feasible
+      starts; the best solution across restarts is returned. This is the single
+      biggest fix to the previous weak baseline.
+
+    Returns solver-internal energy (-benefit + conflict); lower is better.
     """
-
-    if seed is not None:
-        np.random.seed(seed)
-
     start_time = time.time()
     n = len(benefits)
+    base_rng = np.random.default_rng(seed)
 
-    # Random feasible initialization (exact k)
-    current_solution = np.zeros(n, dtype=int)
-    selected_indices = np.random.choice(n, size=k, replace=False)
-    current_solution[selected_indices] = 1
+    global_best_solution = None
+    global_best_energy = np.inf
+    total_acceptances = 0
+    total_improvements = 0
 
-    current_energy = _calculate_energy(current_solution, benefits, conflicts)
-    best_solution = current_solution.copy()
-    best_energy = current_energy
+    for restart in range(max(1, num_restarts)):
+        rng = np.random.default_rng(base_rng.integers(0, 2**31 - 1))
 
-    temperature = initial_temp
-    acceptances = 0
-    improvements = 0
+        temperature = (initial_temp if initial_temp is not None
+                       else _auto_initial_temp(benefits, conflicts, k, rng=rng))
 
-    for iteration in range(max_iterations):
+        current_solution = np.zeros(n, dtype=int)
+        current_solution[rng.choice(n, size=k, replace=False)] = 1
+        current_energy = _calculate_energy(current_solution, benefits, conflicts)
+        best_solution = current_solution.copy()
+        best_energy = current_energy
 
-        # Neighbor: swap one selected with one unselected
-        neighbor = current_solution.copy()
+        for _ in range(max_iterations):
+            neighbor = current_solution.copy()
+            selected_idx = rng.choice(np.flatnonzero(neighbor == 1))
+            unselected_idx = rng.choice(np.flatnonzero(neighbor == 0))
+            neighbor[selected_idx] = 0
+            neighbor[unselected_idx] = 1
 
-        selected_idx = np.random.choice(np.where(neighbor == 1)[0])
-        unselected_idx = np.random.choice(np.where(neighbor == 0)[0])
+            neighbor_energy = _calculate_energy(neighbor, benefits, conflicts)
+            delta_energy = neighbor_energy - current_energy
 
-        neighbor[selected_idx] = 0
-        neighbor[unselected_idx] = 1
+            if delta_energy < 0 or rng.random() < np.exp(-delta_energy / temperature):
+                current_solution = neighbor
+                current_energy = neighbor_energy
+                total_acceptances += 1
+                if current_energy < best_energy:
+                    best_solution = current_solution.copy()
+                    best_energy = current_energy
+                    total_improvements += 1
 
-        neighbor_energy = _calculate_energy(neighbor, benefits, conflicts)
-        delta_energy = neighbor_energy - current_energy
+            temperature = max(temperature * cooling_rate, 1e-6)
 
-        # Metropolis criterion
-        if delta_energy < 0 or np.random.random() < np.exp(-delta_energy / temperature):
-            current_solution = neighbor
-            current_energy = neighbor_energy
-            acceptances += 1
-
-            if current_energy < best_energy:
-                best_solution = current_solution.copy()
-                best_energy = current_energy
-                improvements += 1
-
-        # Cooling with floor
-        temperature = max(temperature * cooling_rate, 1e-6)
-        if temperature < 1e-4:
-            break
+        if best_energy < global_best_energy:
+            global_best_energy = best_energy
+            global_best_solution = best_solution.copy()
 
     runtime = time.time() - start_time
 
     info = {
         'solver': 'simulated_annealing',
-        'num_selected': int(np.sum(best_solution)),
-        'total_benefit': np.sum(benefits * best_solution),
-        'total_conflict': _calculate_conflicts(best_solution, conflicts),
+        'num_selected': int(np.sum(global_best_solution)),
+        'total_benefit': float(np.sum(benefits * global_best_solution)),
+        'total_conflict': _calculate_conflicts(global_best_solution, conflicts),
         'runtime': runtime,
-        'iterations': iteration + 1,
-        'acceptances': acceptances,
-        'improvements': improvements,
+        'num_restarts': num_restarts,
+        'iterations_per_restart': max_iterations,
+        'acceptances': total_acceptances,
+        'improvements': total_improvements,
+        'cooling_rate': cooling_rate,
         'feasible': True
     }
 
-    return best_solution, best_energy, info
+    return global_best_solution, float(global_best_energy), info
 
 
 # ============================================================
