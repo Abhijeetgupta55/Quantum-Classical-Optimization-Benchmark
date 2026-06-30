@@ -1,5 +1,31 @@
 # Problem Definition
 
+## Name and complexity
+
+This is the **cardinality-constrained 0–1 quadratic optimisation problem** — a
+named, NP-hard combinatorial optimisation problem, not an invented toy:
+
+```
+maximise   f(x) = Σ_i b_i x_i  −  Σ_{i<j} c_ij x_i x_j
+subject to Σ_i x_i = k,   x ∈ {0,1}^n
+```
+
+**It is not a knapsack.** A knapsack imposes a *capacity* constraint
+Σ_i w_i x_i ≤ W with item weights w_i. Here there are **no weights and no
+capacity** — the sole constraint is the **equality cardinality** Σx = k. (An
+earlier draft called this "quadratic knapsack"; that was incorrect.) The problem
+is precisely the **heaviest-k-subgraph** (node benefits, negative-weight conflict
+edges) and is in the **maximum-diversity / densest-k-subgraph** family; it is the
+capacity-free special case of the k-item QKP. NP-hardness and strong classical
+methods are established (Feige–Kortsarz–Peleg 2001; Kuo–Glover–Dhir 1993;
+Pisinger 2007; Caprara–Pisinger–Toth 1999). See [references.md](references.md).
+
+This single-constraint structure is what makes the XY-mixer feasibility
+guarantee valid (it preserves Hamming weight = k); a capacity constraint would
+not enjoy that guarantee.
+
+The sections below give the variable-level formulation used by the code.
+
 ## A. Decision Variables
 
 **Binary variable per candidate**
